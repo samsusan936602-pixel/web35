@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-primary: #0A4D5C;
+  --color-primary-dark: #073640;
+  --color-primary-light: #1A6B7B;
+  --color-accent: #C97B5A;
+  --color-accent-dark: #B0654A;
+  --color-accent-light: #D99B7E;
+  --color-surface: #F4F1EC;
+  --color-surface-alt: #EBE6DD;
+  --color-cream: #F8F6F0;
+  --color-ink: #1A2E33;
+  --color-muted: #6B8A91;
+  --color-line: #D9D2C7;
+  --color-white: #FFFFFF;
+  --color-success: #2D7A4E;
+  --color-danger: #C24D3E;
+  --font-display: "Cabinet Grotesk", var(--font-manrope), sans-serif;
+  --font-body: var(--font-manrope), "Manrope", sans-serif;
+}
+
+:root {
+  --primary: #0A4D5C;
+  --primary-dark: #073640;
+  --primary-light: #1A6B7B;
+  --accent: #C97B5A;
+  --accent-dark: #B0654A;
+  --accent-light: #D99B7E;
+  --surface: #F4F1EC;
+  --surface-alt: #EBE6DD;
+  --cream: #F8F6F0;
+  --ink: #1A2E33;
+  --muted: #6B8A91;
+  --line: #D9D2C7;
+  --white: #FFFFFF;
+  --success: #2D7A4E;
+  --danger: #C24D3E;
+}
+
+/* Tailwind v4 utilities are emitted in cascade layers. Keep this reset from
+   overriding layered spacing utilities such as p-6 and px-4. */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+body { background: var(--surface); color: var(--ink); font-family: var(--font-body), "Manrope", system-ui, sans-serif; line-height: 1.6; overflow-x: hidden; }
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-display), "Cabinet Grotesk", var(--font-manrope), sans-serif; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--surface-alt); }
+::-webkit-scrollbar-thumb { background: var(--primary-light); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+::selection { background: var(--accent); color: var(--white); }
+
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes waveMove { 0% { transform: translateX(0) translateZ(0); } 100% { transform: translateX(-50%) translateZ(0); } }
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes gradientShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+.animate-fade-in-up { animation: fadeInUp 0.7s ease-out both; }
+.animate-fade-in { animation: fadeIn 0.5s ease-out both; }
+.animate-float { animation: float 3s ease-in-out infinite; }
+.shimmer { background: linear-gradient(90deg, var(--surface-alt) 25%, var(--surface) 50%, var(--surface-alt) 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; }
+
+.glass { background: rgba(255,255,255,0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.glass-dark { background: rgba(10,77,92,0.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+
+.payment-icon-strip > svg { width: 3rem; height: 2rem; padding: 0.25rem; overflow: hidden; border: 1px solid rgba(26,46,51,0.1); border-radius: 0.375rem; background: rgba(255,255,255,0.95); box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.75rem 1.75rem; border-radius: 9999px; font-weight: 600; font-size: 0.9375rem; transition: all 0.3s cubic-bezier(0.4,0,0.2,1); cursor: pointer; border: none; white-space: nowrap; }
+.btn-primary { background: var(--primary); color: var(--white); }
+.btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(10,77,92,0.25); }
+.btn-accent { background: var(--accent); color: var(--white); }
+.btn-accent:hover { background: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,123,90,0.3); }
+.btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
+.btn-outline:hover { background: var(--primary); color: var(--white); }
+.btn-ghost { background: transparent; color: var(--ink); }
+.btn-ghost:hover { background: var(--surface-alt); }
+.btn-on-dark { color: var(--white); }
+.btn-on-dark:hover { color: var(--white); }
+
+.card { background: var(--white); border-radius: 20px; box-shadow: 0 4px 24px rgba(10,77,92,0.08); transition: all 0.4s cubic-bezier(0.4,0,0.2,1); overflow: hidden; }
+.card-hover:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(10,77,92,0.14); }
+
+.input { width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--line); border-radius: 6px; background: var(--white); color: var(--ink); font-size: 0.9375rem; transition: border-color 0.2s, box-shadow 0.2s; font-family: inherit; }
+.input-with-icon { padding-left: 2.5rem; }
+.input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(10,77,92,0.1); }
+.label { display: block; font-size: 0.8125rem; font-weight: 600; color: var(--ink); margin-bottom: 0.375rem; }
+
+.badge { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.25rem 0.625rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; }
+.badge-accent { background: rgba(201,123,90,0.12); color: var(--accent-dark); }
+.badge-success { background: rgba(45,122,78,0.12); color: var(--success); }
+
+.wave-container { position: absolute; bottom: 0; left: 0; width: 100%; overflow: hidden; line-height: 0; }
+.wave-svg { position: relative; display: block; width: 200%; height: auto; animation: waveMove 12s linear infinite; }
+
+.section-padding { padding: 5rem 1.5rem; }
+@media (min-width: 768px) { .section-padding { padding: 6rem 2rem; } }
+.container-max { max-width: 1280px; margin: 0 auto; }
+
+.policy-content h2 { font-size: 1.5rem; font-weight: 700; color: var(--ink); margin-top: 2.5rem; margin-bottom: 1rem; }
+.policy-content h3 { font-size: 1.2rem; font-weight: 600; color: var(--ink); margin-top: 1.5rem; margin-bottom: 0.75rem; }
+.policy-content p { color: var(--muted); line-height: 1.8; margin-bottom: 1rem; }
+.policy-content ul, .policy-content ol { color: var(--muted); line-height: 1.8; margin-bottom: 1rem; padding-left: 1.5rem; }
+.policy-content li { margin-bottom: 0.5rem; }
+.policy-content strong { color: var(--ink); font-weight: 600; }
+.policy-content a { color: var(--primary); text-decoration: underline; }
+.policy-content a:hover { color: var(--accent); }
